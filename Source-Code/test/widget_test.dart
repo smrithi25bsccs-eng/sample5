@@ -14,6 +14,16 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
 
+    expect(find.text('Take on Daily Challenges'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Log Your Good Deeds'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Earn Karma Points'), findsOneWidget);
+    await tester.tap(find.text('Get Started'));
+    await tester.pumpAndSettle();
+
     expect(find.text('KindnessKarma'), findsOneWidget);
     expect(find.text('Daily Challenges'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);

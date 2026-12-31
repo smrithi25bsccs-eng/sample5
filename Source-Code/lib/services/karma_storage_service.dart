@@ -9,6 +9,7 @@ class KarmaStorageService {
   static const _pinsKey = 'community_pins_v1';
   static const _completedChallengesKey = 'completed_challenges_v1';
   static const _themeKey = 'theme_mode_v1';
+  static const _onboardingKey = 'onboarding_seen_v1';
 
   static String _todayKey() {
     final now = DateTime.now();
@@ -79,6 +80,16 @@ class KarmaStorageService {
   Future<void> saveThemeMode(ThemeMode mode) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_themeKey, mode.name);
+  }
+
+  Future<bool> loadOnboardingSeen() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_onboardingKey) ?? false;
+  }
+
+  Future<void> saveOnboardingSeen(bool seen) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_onboardingKey, seen);
   }
 
   static List<DailyChallenge> dailyChallengesForToday(Set<String> completedIds) {

@@ -4,6 +4,7 @@ import 'models/kindness_models.dart';
 import 'screens/activity_screen.dart';
 import 'screens/community_map_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/karma_storage_service.dart';
@@ -26,6 +27,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
   Set<String> _completedChallengeIds = {};
   bool _loaded = false;
   bool _showSplash = true;
+  bool _onboardingSeen = false;
 
   @override
   void initState() {
@@ -38,12 +40,14 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
     final pins = await _storage.loadPins();
     final completed = await _storage.loadCompletedChallengeIds();
     final themeMode = await _storage.loadThemeMode();
+    final onboardingSeen = await _storage.loadOnboardingSeen();
     if (!mounted) return;
     setState(() {
       _acts = acts;
       _pins = pins;
       _completedChallengeIds = completed;
       _themeMode = themeMode;
+      _onboardingSeen = onboardingSeen;
       _loaded = true;
     });
   }
@@ -97,6 +101,11 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
     });
     await _storage.savePins(_pins);
     await _storage.saveActs(_acts);
+  }
+
+  Future<void> _completeOnboarding() async {
+    setState(() => _onboardingSeen = true);
+    await _storage.saveOnboardingSeen(true);
   }
 
   Future<void> _changeTheme(ThemeMode mode) async {
@@ -234,6 +243,8 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
             )
           : !_loaded
           ? const Scaffold(body: Center(child: CircularProgressIndicator()))
+          : !_onboardingSeen
+          ? OnboardingScreen(onComplete: _completeOnboarding)
           : Builder(
               builder: (navContext) {
                 final destinations = <Widget>[
