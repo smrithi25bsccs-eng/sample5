@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/kindness_models.dart';
+import 'community_stats_screen.dart';
 import 'leaderboard_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -142,6 +143,25 @@ class ProfileScreen extends StatelessWidget {
                       userActs: totalActs,
                       userName: userName ?? 'You',
                     ),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: cs.tertiaryContainer,
+                child: Icon(Icons.insights, color: cs.onTertiaryContainer),
+              ),
+              title: const Text('Community Statistics', style: TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: const Text('Total users, activities & popular challenges'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => CommunityStatsScreen(userActs: totalActs),
                   ),
                 );
               },
