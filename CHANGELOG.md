@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [35b38b0] - 2026-12-31 12:54:15 IST
+
+- **Progression**: `c96dc47` --> `26bbc6e` --> `35b38b0`
+- **Old Commit Hash**: `c96dc47`
+- **New Commit Hash**: `35b38b0`
+- **Timestamp (IST)**: `2026-12-31 12:54:15 IST`
+- **Commit Message**: `onboarding`
+
+### Progression Summary
+Added OnboardingScreen in Source-Code/lib/screens/onboarding_screen.dart with three pages covering daily challenges, logging good deeds, and earning karma points.
+Added loadOnboardingSeen and saveOnboardingSeen to KarmaStorageService so onboarding displays on first launch.
+Wired OnboardingScreen into app.dart after SplashScreen and updated widget_test.dart to step through the onboarding flow.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-20-30.log covers this session in Visual Studio Code.
+It records the Prompt 3 request for the three-screen onboarding flow and invoking `/commit-progression-changelog-builder`.
+The logged activity aligns with the 5 staged files for the onboarding screen, storage persistence, app wiring, and tests.
+
+---
+
 ## [c96dc47] - 2026-12-31 12:48:00 IST
 
 - **Progression**: `b42987b` --> `f707f75` --> `c96dc47`
