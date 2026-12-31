@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bc59f47] - 2026-12-31 12:58:10 IST
+
+- **Progression**: `35b38b0` --> `0774fca` --> `bc59f47`
+- **Old Commit Hash**: `35b38b0`
+- **New Commit Hash**: `bc59f47`
+- **Timestamp (IST)**: `2026-12-31 12:58:10 IST`
+- **Commit Message**: `login and registration`
+
+### Progression Summary
+Added AuthScreen in Source-Code/lib/screens/auth_screen.dart supporting Email/Password sign-in and sign-up, Google sign-in, and Phone OTP verification.
+Added loadAuthUser and saveAuthUser to KarmaStorageService for persisting the authenticated session.
+Wired AuthScreen into app.dart after onboarding, added Sign Out to ProfileScreen, and updated widget_test.dart.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-20-30.log covers this session in Visual Studio Code.
+It records the Prompt 4 request for login and registration and invoking `/commit-progression-changelog-builder`.
+The logged activity matches the 6 staged files for the authentication flow, persistence, profile sign-out, and tests.
+
+---
+
 ## [35b38b0] - 2026-12-31 12:54:15 IST
 
 - **Progression**: `c96dc47` --> `26bbc6e` --> `35b38b0`
