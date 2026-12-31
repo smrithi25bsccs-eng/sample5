@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/kindness_models.dart';
+import '../widgets/kindness_calendar.dart';
 
 class ActivityScreen extends StatefulWidget {
   final List<KindnessAct> acts;
@@ -56,6 +57,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         children: [
+          KindnessCalendar(acts: widget.acts),
+          const SizedBox(height: 16),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
