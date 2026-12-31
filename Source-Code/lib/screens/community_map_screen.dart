@@ -69,7 +69,7 @@ class _CommunityMapScreenState extends State<CommunityMapScreen> {
     final titleCtrl = TextEditingController();
     final descCtrl = TextEditingController();
     final locCtrl = TextEditingController();
-    var category = KindnessCategory.community;
+    var category = KindnessCategory.communityService;
 
     showModalBottomSheet<void>(
       context: context,

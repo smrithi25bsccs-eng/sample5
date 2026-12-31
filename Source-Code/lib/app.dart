@@ -132,7 +132,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
     final titleCtrl = TextEditingController();
     final descCtrl = TextEditingController();
     final locCtrl = TextEditingController();
-    var category = KindnessCategory.community;
+    var category = KindnessCategory.helpingPeople;
     var points = 20;
 
     showModalBottomSheet<void>(

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 enum KindnessCategory {
-  community('Community', Icons.volunteer_activism, Color(0xFFE05A47)),
+  helpingPeople('Helping People', Icons.volunteer_activism, Color(0xFFE05A47)),
   environment('Environment', Icons.eco, Color(0xFF2A9D8F)),
-  support('Support', Icons.favorite, Color(0xFFE76F51)),
-  gratitude('Gratitude', Icons.auto_awesome, Color(0xFFE9C46A));
+  animalCare('Animal Care', Icons.pets, Color(0xFFF4A261)),
+  family('Family', Icons.family_restroom, Color(0xFFE76F51)),
+  communityService('Community Service', Icons.groups, Color(0xFF457B9D));
 
   const KindnessCategory(this.label, this.icon, this.color);
 
@@ -52,7 +53,7 @@ class KindnessAct {
       description: json['description'] as String? ?? '',
       category: KindnessCategory.values.firstWhere(
         (c) => c.name == json['category'],
-        orElse: () => KindnessCategory.community,
+        orElse: () => KindnessCategory.helpingPeople,
       ),
       karmaPoints: json['karmaPoints'] as int? ?? 10,
       timestamp: DateTime.parse(json['timestamp'] as String),
@@ -137,7 +138,7 @@ class CommunityPin {
       description: json['description'] as String? ?? '',
       category: KindnessCategory.values.firstWhere(
         (c) => c.name == json['category'],
-        orElse: () => KindnessCategory.community,
+        orElse: () => KindnessCategory.helpingPeople,
       ),
       karmaPoints: json['karmaPoints'] as int? ?? 15,
       x: (json['x'] as num).toDouble(),
