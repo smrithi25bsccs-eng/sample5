@@ -34,11 +34,8 @@ class _ActivityScreenState extends State<ActivityScreen> {
   }
 
   String _formatDate(DateTime dt) {
-    final now = DateTime.now();
-    final diff = now.difference(dt);
-    if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-    if (diff.inHours < 24) return '${diff.inHours}h ago';
-    return '${diff.inDays}d ago';
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
   }
 
   @override
@@ -165,6 +162,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                         const SizedBox(height: 4),
                         Text(
                           [
+                            act.category.label,
                             _formatDate(act.timestamp),
                             if (act.locationName != null && act.locationName!.isNotEmpty)
                               act.locationName!,
