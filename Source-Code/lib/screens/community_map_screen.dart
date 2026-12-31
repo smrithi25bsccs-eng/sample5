@@ -18,6 +18,94 @@ class CommunityMapScreen extends StatefulWidget {
 
 class _CommunityMapScreenState extends State<CommunityMapScreen> {
   KindnessCategory? _filter;
+  bool _worldView = true;
+
+  static final List<CommunityPin> _worldPins = [
+    CommunityPin(
+      id: 'wp_1',
+      title: 'Community kitchen meal drive',
+      author: 'Aarav M.',
+      description: 'Served 150 hot lunches to students and commuters.',
+      category: KindnessCategory.helpingPeople,
+      karmaPoints: 50,
+      x: 0.70,
+      y: 0.45,
+      locationName: 'India',
+      timestamp: DateTime.now().subtract(const Duration(hours: 2)),
+    ),
+    CommunityPin(
+      id: 'wp_2',
+      title: 'Free Little Library restocked',
+      author: 'Maya R.',
+      description: 'Added 20 children\'s books and warm notes.',
+      category: KindnessCategory.communityService,
+      karmaPoints: 30,
+      x: 0.20,
+      y: 0.36,
+      locationName: 'USA',
+      timestamp: DateTime.now().subtract(const Duration(hours: 4)),
+    ),
+    CommunityPin(
+      id: 'wp_3',
+      title: 'Park tree planting',
+      author: 'Liam K.',
+      description: 'Planted 12 native saplings along the river path.',
+      category: KindnessCategory.environment,
+      karmaPoints: 45,
+      x: 0.48,
+      y: 0.28,
+      locationName: 'UK',
+      timestamp: DateTime.now().subtract(const Duration(hours: 6)),
+    ),
+    CommunityPin(
+      id: 'wp_4',
+      title: 'Stray shelter supplies',
+      author: 'Kenji S.',
+      description: 'Donated blankets and food bowls to a local rescue.',
+      category: KindnessCategory.animalCare,
+      karmaPoints: 35,
+      x: 0.85,
+      y: 0.36,
+      locationName: 'Japan',
+      timestamp: DateTime.now().subtract(const Duration(hours: 8)),
+    ),
+    CommunityPin(
+      id: 'wp_5',
+      title: 'Beach cleanup crew',
+      author: 'Lucas F.',
+      description: 'Cleared 18 bags of plastic from the shoreline.',
+      category: KindnessCategory.environment,
+      karmaPoints: 55,
+      x: 0.31,
+      y: 0.68,
+      locationName: 'Brazil',
+      timestamp: DateTime.now().subtract(const Duration(hours: 10)),
+    ),
+    CommunityPin(
+      id: 'wp_6',
+      title: 'Family care packages',
+      author: 'Chloe B.',
+      description: 'Delivered groceries and handmade cards to elders.',
+      category: KindnessCategory.family,
+      karmaPoints: 30,
+      x: 0.84,
+      y: 0.72,
+      locationName: 'Australia',
+      timestamp: DateTime.now().subtract(const Duration(hours: 12)),
+    ),
+    CommunityPin(
+      id: 'wp_7',
+      title: 'Solar study lamps shared',
+      author: 'Zuri N.',
+      description: 'Distributed rechargeable lamps to a rural school.',
+      category: KindnessCategory.helpingPeople,
+      karmaPoints: 60,
+      x: 0.56,
+      y: 0.56,
+      locationName: 'Kenya',
+      timestamp: DateTime.now().subtract(const Duration(hours: 14)),
+    ),
+  ];
 
   void _showPinDetails(CommunityPin pin) {
     final theme = Theme.of(context);
@@ -175,13 +263,28 @@ class _CommunityMapScreenState extends State<CommunityMapScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final sourcePins = _worldView ? _worldPins : widget.pins;
     final visiblePins = _filter == null
-        ? widget.pins
-        : widget.pins.where((p) => p.category == _filter).toList();
+        ? sourcePins
+        : sourcePins.where((p) => p.category == _filter).toList();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Community Map'),
+        title: Text(_worldView ? 'World Kindness Map' : 'Community Map'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: true, label: Text('World')),
+                ButtonSegment(value: false, label: Text('Local')),
+              ],
+              selected: {_worldView},
+              onSelectionChanged: (set) => setState(() => _worldView = set.first),
+            ),
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -232,7 +335,9 @@ class _CommunityMapScreenState extends State<CommunityMapScreen> {
                           children: [
                             CustomPaint(
                               size: Size(w, h),
-                              painter: _NeighborhoodMapPainter(cs),
+                              painter: _worldView
+                                  ? _WorldMapPainter(cs)
+                                  : _NeighborhoodMapPainter(cs),
                             ),
                             ...visiblePins.map((pin) {
                               return Positioned(
@@ -327,4 +432,50 @@ class _NeighborhoodMapPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _NeighborhoodMapPainter oldDelegate) => false;
+}
+
+class _WorldMapPainter extends CustomPainter {
+  final ColorScheme cs;
+  _WorldMapPainter(this.cs);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final landPaint = Paint()..color = cs.secondaryContainer.withValues(alpha: 0.55);
+    final gridPaint = Paint()
+      ..color = cs.outlineVariant.withValues(alpha: 0.25)
+      ..strokeWidth = 1;
+
+    for (var i = 1; i < 6; i++) {
+      final y = size.height * (i / 6);
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
+      final x = size.width * (i / 6);
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), gridPaint);
+    }
+
+    // Simplified stylized continents
+    final continents = [
+      // North America
+      Rect.fromLTWH(size.width * 0.08, size.height * 0.18, size.width * 0.22, size.height * 0.28),
+      // South America
+      Rect.fromLTWH(size.width * 0.24, size.height * 0.52, size.width * 0.14, size.height * 0.30),
+      // Europe
+      Rect.fromLTWH(size.width * 0.44, size.height * 0.18, size.width * 0.16, size.height * 0.18),
+      // Africa
+      Rect.fromLTWH(size.width * 0.45, size.height * 0.38, size.width * 0.19, size.height * 0.34),
+      // Asia
+      Rect.fromLTWH(size.width * 0.60, size.height * 0.18, size.width * 0.30, size.height * 0.34),
+      // Australia
+      Rect.fromLTWH(size.width * 0.76, size.height * 0.62, size.width * 0.16, size.height * 0.18),
+    ];
+
+    for (final rect in continents) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(rect, const Radius.circular(28)),
+        landPaint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _WorldMapPainter oldDelegate) => false;
 }
