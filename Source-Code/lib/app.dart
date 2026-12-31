@@ -187,9 +187,19 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
                   const SizedBox(height: 10),
                   TextField(
                     controller: locCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Location (optional)',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: 'Approximate location (optional)',
+                      hintText: 'e.g. Oak Street Park, Neighborhood',
+                      prefixIcon: const Icon(Icons.location_on_outlined),
+                      suffixIcon: IconButton(
+                        tooltip: 'Use approximate area',
+                        icon: const Icon(Icons.my_location),
+                        onPressed: () {
+                          locCtrl.text = 'Neighborhood (approx.)';
+                          setModalState(() {});
+                        },
+                      ),
+                      border: const OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
