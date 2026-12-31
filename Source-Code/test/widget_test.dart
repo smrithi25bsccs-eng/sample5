@@ -1,13 +1,32 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:rainwater_calculator/app.dart';
+import 'package:kindness_karma/app.dart';
 
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+  testWidgets('KindnessKarmaApp renders navigation and daily challenges', (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+
+    await tester.pumpWidget(const KindnessKarmaApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('KindnessKarma'), findsOneWidget);
+    expect(find.text('Daily Challenges'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Activity'), findsOneWidget);
+    expect(find.text('Map'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
+
+    await tester.tap(find.text('Activity'));
+    await tester.pumpAndSettle();
+    expect(find.text('Activity & Tracking'), findsOneWidget);
+
+    await tester.tap(find.text('Map'));
+    await tester.pumpAndSettle();
+    expect(find.text('Community Map'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Karma Profile'), findsOneWidget);
   });
 }

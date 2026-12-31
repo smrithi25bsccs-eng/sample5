@@ -1,0 +1,234 @@
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../models/kindness_models.dart';
+
+class KarmaStorageService {
+  static const _actsKey = 'kindness_acts_v1';
+  static const _pinsKey = 'community_pins_v1';
+  static const _completedChallengesKey = 'completed_challenges_v1';
+  static const _themeKey = 'theme_mode_v1';
+
+  static String _todayKey() {
+    final now = DateTime.now();
+    return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+  }
+
+  Future<List<KindnessAct>> loadActs() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_actsKey);
+    if (raw == null) {
+      final seeded = _seedActs();
+      await saveActs(seeded);
+      return seeded;
+    }
+    final list = jsonDecode(raw) as List<dynamic>;
+    return list.map((e) => KindnessAct.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<void> saveActs(List<KindnessAct> acts) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_actsKey, jsonEncode(acts.map((a) => a.toJson()).toList()));
+  }
+
+  Future<List<CommunityPin>> loadPins() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_pinsKey);
+    if (raw == null) {
+      final seeded = _seedPins();
+      await savePins(seeded);
+      return seeded;
+    }
+    final list = jsonDecode(raw) as List<dynamic>;
+    return list.map((e) => CommunityPin.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<void> savePins(List<CommunityPin> pins) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_pinsKey, jsonEncode(pins.map((p) => p.toJson()).toList()));
+  }
+
+  Future<Set<String>> loadCompletedChallengeIds() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_completedChallengesKey);
+    if (raw == null) return {};
+    final map = jsonDecode(raw) as Map<String, dynamic>;
+    final list = map[_todayKey()] as List<dynamic>?;
+    return list?.map((e) => e.toString()).toSet() ?? {};
+  }
+
+  Future<void> saveCompletedChallengeIds(Set<String> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _completedChallengesKey,
+      jsonEncode({_todayKey(): ids.toList()}),
+    );
+  }
+
+  Future<ThemeMode> loadThemeMode() async {
+    final prefs = await SharedPreferences.getInstance();
+    final val = prefs.getString(_themeKey);
+    return switch (val) {
+      'light' => ThemeMode.light,
+      'dark' => ThemeMode.dark,
+      _ => ThemeMode.system,
+    };
+  }
+
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_themeKey, mode.name);
+  }
+
+  static List<DailyChallenge> dailyChallengesForToday(Set<String> completedIds) {
+    final templates = [
+      const DailyChallenge(
+        id: 'dc_1',
+        title: 'Leave an encouraging note',
+        description: 'Write a kind note for a coworker, neighbor, or barista.',
+        category: KindnessCategory.gratitude,
+        karmaPoints: 20,
+      ),
+      const DailyChallenge(
+        id: 'dc_2',
+        title: 'Pick up 5 pieces of litter',
+        description: 'Help keep your local park or sidewalk clean.',
+        category: KindnessCategory.environment,
+        karmaPoints: 25,
+      ),
+      const DailyChallenge(
+        id: 'dc_3',
+        title: 'Check in on someone',
+        description: 'Send a thoughtful message or call a friend you haven\'t spoken to recently.',
+        category: KindnessCategory.support,
+        karmaPoints: 20,
+      ),
+      const DailyChallenge(
+        id: 'dc_4',
+        title: 'Support a local spot',
+        description: 'Donate, tip extra, or leave a glowing review for a neighborhood business.',
+        category: KindnessCategory.community,
+        karmaPoints: 30,
+      ),
+    ];
+
+    return templates
+        .map((c) => c.copyWith(isCompleted: completedIds.contains(c.id)))
+        .toList();
+  }
+
+  static int computeStreak(List<KindnessAct> acts) {
+    if (acts.isEmpty) return 0;
+    final days = acts
+        .map((a) => DateTime(a.timestamp.year, a.timestamp.month, a.timestamp.day))
+        .toSet()
+        .toList()
+      ..sort((a, b) => b.compareTo(a));
+
+    final today = DateTime.now();
+    final todayDate = DateTime(today.year, today.month, today.day);
+    final yesterdayDate = todayDate.subtract(const Duration(days: 1));
+
+    if (days.first != todayDate && days.first != yesterdayDate) {
+      return 0;
+    }
+
+    int streak = 1;
+    for (int i = 0; i < days.length - 1; i++) {
+      if (days[i].difference(days[i + 1]).inDays == 1) {
+        streak++;
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  static List<KindnessAct> _seedActs() {
+    final now = DateTime.now();
+    return [
+      KindnessAct(
+        id: 'seed_1',
+        title: 'Shared umbrella at the bus stop',
+        description: 'Walked a neighbor under my umbrella during the afternoon rain.',
+        category: KindnessCategory.community,
+        karmaPoints: 25,
+        timestamp: now.subtract(const Duration(hours: 3)),
+        locationName: 'Oak Street Stop',
+      ),
+      KindnessAct(
+        id: 'seed_2',
+        title: 'Planted herbs in community box',
+        description: 'Added basil and mint to the shared neighborhood planter.',
+        category: KindnessCategory.environment,
+        karmaPoints: 30,
+        timestamp: now.subtract(const Duration(days: 1, hours: 2)),
+        locationName: 'Central Parklet',
+      ),
+      KindnessAct(
+        id: 'seed_3',
+        title: 'Thanked the crossing guard',
+        description: 'Brought a warm cup of tea and a thank-you card.',
+        category: KindnessCategory.gratitude,
+        karmaPoints: 15,
+        timestamp: now.subtract(const Duration(days: 2, hours: 5)),
+        locationName: 'Maple & 4th',
+      ),
+    ];
+  }
+
+  static List<CommunityPin> _seedPins() {
+    final now = DateTime.now();
+    return [
+      CommunityPin(
+        id: 'pin_1',
+        title: 'Free Little Library restocked',
+        author: 'Maya R.',
+        description: 'Dropped off 12 children\'s books and two mystery novels.',
+        category: KindnessCategory.community,
+        karmaPoints: 25,
+        x: 0.28,
+        y: 0.34,
+        locationName: 'Cedar Ave Corner',
+        timestamp: now.subtract(const Duration(hours: 2)),
+      ),
+      CommunityPin(
+        id: 'pin_2',
+        title: 'Park trail cleanup',
+        author: 'Liam K.',
+        description: 'Cleared fallen branches and collected recyclables along the creek.',
+        category: KindnessCategory.environment,
+        karmaPoints: 35,
+        x: 0.68,
+        y: 0.26,
+        locationName: 'Riverbend Trail',
+        timestamp: now.subtract(const Duration(hours: 5)),
+      ),
+      CommunityPin(
+        id: 'pin_3',
+        title: 'Pay-it-forward coffee',
+        author: 'Sofia T.',
+        description: 'Left \$15 on the board for the next three morning commuters.',
+        category: KindnessCategory.gratitude,
+        karmaPoints: 20,
+        x: 0.48,
+        y: 0.62,
+        locationName: 'Sunbeam Cafe',
+        timestamp: now.subtract(const Duration(hours: 7)),
+      ),
+      CommunityPin(
+        id: 'pin_4',
+        title: 'Grocery delivery for senior',
+        author: 'Noah P.',
+        description: 'Picked up fresh produce and pharmacy items for Mrs. Alvarez.',
+        category: KindnessCategory.support,
+        karmaPoints: 30,
+        x: 0.76,
+        y: 0.72,
+        locationName: 'Elmwood Apts',
+        timestamp: now.subtract(const Duration(days: 1)),
+      ),
+    ];
+  }
+}

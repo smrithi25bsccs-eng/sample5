@@ -1,0 +1,201 @@
+import 'package:flutter/material.dart';
+
+import '../models/kindness_models.dart';
+
+class ProfileScreen extends StatelessWidget {
+  final int totalKarma;
+  final int totalActs;
+  final int streakDays;
+  final ThemeMode themeMode;
+  final void Function(ThemeMode mode) onThemeChanged;
+
+  const ProfileScreen({
+    super.key,
+    required this.totalKarma,
+    required this.totalActs,
+    required this.streakDays,
+    required this.themeMode,
+    required this.onThemeChanged,
+  });
+
+  List<KarmaBadge> _badges() {
+    return [
+      KarmaBadge(
+        title: 'First Ripple',
+        subtitle: 'Log your first kindness act',
+        icon: Icons.water_drop,
+        unlocked: totalActs >= 1,
+      ),
+      KarmaBadge(
+        title: 'Century Club',
+        subtitle: 'Earn 100+ Karma points',
+        icon: Icons.stars,
+        unlocked: totalKarma >= 100,
+      ),
+      KarmaBadge(
+        title: '3-Day Streak',
+        subtitle: 'Stay kind for 3 consecutive days',
+        icon: Icons.local_fire_department,
+        unlocked: streakDays >= 3,
+      ),
+      KarmaBadge(
+        title: 'Community Pillar',
+        subtitle: 'Log 10+ acts of kindness',
+        icon: Icons.location_city,
+        unlocked: totalActs >= 10,
+      ),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final badges = _badges();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Karma Profile'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: _StatCard(
+                  label: 'Total Karma',
+                  value: '$totalKarma',
+                  icon: Icons.volunteer_activism,
+                  color: cs.primary,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _StatCard(
+                  label: 'Acts Logged',
+                  value: '$totalActs',
+                  icon: Icons.check_circle_outline,
+                  color: cs.secondary,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _StatCard(
+                  label: 'Streak',
+                  value: '${streakDays}d',
+                  icon: Icons.local_fire_department,
+                  color: cs.tertiary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Text(
+            'Badges',
+            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: badges.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 1.35,
+            ),
+            itemBuilder: (context, index) {
+              final badge = badges[index];
+              return Card(
+                color: badge.unlocked ? cs.secondaryContainer.withValues(alpha: 0.4) : null,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        badge.icon,
+                        size: 28,
+                        color: badge.unlocked ? cs.primary : cs.outline,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        badge.title,
+                        style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        badge.subtitle,
+                        style: theme.textTheme.labelSmall?.copyWith(color: cs.onSurfaceVariant),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 24),
+          Text(
+            'Appearance',
+            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          SegmentedButton<ThemeMode>(
+            segments: const [
+              ButtonSegment(value: ThemeMode.system, label: Text('System'), icon: Icon(Icons.brightness_auto)),
+              ButtonSegment(value: ThemeMode.light, label: Text('Light'), icon: Icon(Icons.light_mode)),
+              ButtonSegment(value: ThemeMode.dark, label: Text('Dark'), icon: Icon(Icons.dark_mode)),
+            ],
+            selected: {themeMode},
+            onSelectionChanged: (set) => onThemeChanged(set.first),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatCard extends StatelessWidget {
+  final String label;
+  final String value;
+  final IconData icon;
+  final Color color;
+
+  const _StatCard({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+        child: Column(
+          children: [
+            Icon(icon, color: color, size: 24),
+            const SizedBox(height: 6),
+            Text(
+              value,
+              style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            Text(
+              label,
+              style: theme.textTheme.labelSmall,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

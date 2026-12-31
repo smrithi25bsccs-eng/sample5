@@ -1,50 +1,289 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import 'screens/calculator_screen.dart';
-import 'screens/dashboard_screen.dart';
-import 'screens/guide_screen.dart';
-import 'screens/history_screen.dart';
+import 'models/kindness_models.dart';
+import 'screens/activity_screen.dart';
+import 'screens/community_map_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/profile_screen.dart';
+import 'services/karma_storage_service.dart';
 import 'theme/app_theme.dart';
 
-class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+class KindnessKarmaApp extends StatefulWidget {
+  const KindnessKarmaApp({super.key});
 
   @override
-  State<RainWaterApp> createState() => _RainWaterAppState();
+  State<KindnessKarmaApp> createState() => _KindnessKarmaAppState();
 }
 
-class _RainWaterAppState extends State<RainWaterApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
+  final _storage = KarmaStorageService();
+
+  ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
+  List<KindnessAct> _acts = [];
+  List<CommunityPin> _pins = [];
+  Set<String> _completedChallengeIds = {};
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAll();
+  }
+
+  Future<void> _loadAll() async {
+    final acts = await _storage.loadActs();
+    final pins = await _storage.loadPins();
+    final completed = await _storage.loadCompletedChallengeIds();
+    final themeMode = await _storage.loadThemeMode();
+    if (!mounted) return;
+    setState(() {
+      _acts = acts;
+      _pins = pins;
+      _completedChallengeIds = completed;
+      _themeMode = themeMode;
+      _loaded = true;
+    });
+  }
+
+  int get _totalKarma => _acts.fold<int>(0, (sum, a) => sum + a.karmaPoints);
+
+  int get _streakDays => KarmaStorageService.computeStreak(_acts);
+
+  List<DailyChallenge> get _challenges =>
+      KarmaStorageService.dailyChallengesForToday(_completedChallengeIds);
+
+  Future<void> _completeChallenge(DailyChallenge challenge) async {
+    if (challenge.isCompleted) return;
+    final newAct = KindnessAct(
+      id: 'act_${DateTime.now().millisecondsSinceEpoch}',
+      title: challenge.title,
+      description: challenge.description,
+      category: challenge.category,
+      karmaPoints: challenge.karmaPoints,
+      timestamp: DateTime.now(),
+      isFromChallenge: true,
+    );
+    setState(() {
+      _completedChallengeIds = {..._completedChallengeIds, challenge.id};
+      _acts = [newAct, ..._acts];
+    });
+    await _storage.saveCompletedChallengeIds(_completedChallengeIds);
+    await _storage.saveActs(_acts);
+  }
+
+  Future<void> _addAct(KindnessAct act) async {
+    setState(() {
+      _acts = [act, ..._acts];
+    });
+    await _storage.saveActs(_acts);
+  }
+
+  Future<void> _addPin(CommunityPin pin) async {
+    final act = KindnessAct(
+      id: 'act_${DateTime.now().millisecondsSinceEpoch}',
+      title: pin.title,
+      description: pin.description,
+      category: pin.category,
+      karmaPoints: pin.karmaPoints,
+      timestamp: pin.timestamp,
+      locationName: pin.locationName,
+    );
+    setState(() {
+      _pins = [pin, ..._pins];
+      _acts = [act, ..._acts];
+    });
+    await _storage.savePins(_pins);
+    await _storage.saveActs(_acts);
+  }
+
+  Future<void> _changeTheme(ThemeMode mode) async {
+    setState(() => _themeMode = mode);
+    await _storage.saveThemeMode(mode);
+  }
+
+  void _openLogActSheet(BuildContext context) {
+    final titleCtrl = TextEditingController();
+    final descCtrl = TextEditingController();
+    final locCtrl = TextEditingController();
+    var category = KindnessCategory.community;
+    var points = 20;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setModalState) {
+            return Padding(
+              padding: EdgeInsets.fromLTRB(
+                20,
+                0,
+                20,
+                MediaQuery.of(ctx).viewInsets.bottom + 24,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Log a Kindness Act',
+                    style: Theme.of(ctx).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: titleCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'What did you do?',
+                      hintText: 'e.g. Helped carry groceries',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: descCtrl,
+                    maxLines: 2,
+                    decoration: const InputDecoration(
+                      labelText: 'Details (optional)',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: locCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Location (optional)',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    children: KindnessCategory.values.map((c) {
+                      return ChoiceChip(
+                        label: Text(c.label),
+                        selected: category == c,
+                        onSelected: (_) => setModalState(() => category = c),
+                      );
+                    }).toList(),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      const Text('Karma Points:'),
+                      Expanded(
+                        child: Slider(
+                          value: points.toDouble(),
+                          min: 10,
+                          max: 50,
+                          divisions: 4,
+                          label: '+$points',
+                          onChanged: (v) => setModalState(() => points = v.round()),
+                        ),
+                      ),
+                      Text('+$points'),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: () {
+                        if (titleCtrl.text.trim().isEmpty) return;
+                        _addAct(
+                          KindnessAct(
+                            id: 'act_${DateTime.now().millisecondsSinceEpoch}',
+                            title: titleCtrl.text.trim(),
+                            description: descCtrl.text.trim(),
+                            category: category,
+                            karmaPoints: points,
+                            timestamp: DateTime.now(),
+                            locationName: locCtrl.text.trim().isEmpty ? null : locCtrl.text.trim(),
+                          ),
+                        );
+                        Navigator.pop(ctx);
+                      },
+                      child: const Text('Save Kindness Act'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final destinations = <Widget>[
-      DashboardScreen(onCalculate: () => setState(() => _selectedIndex = 1)),
-      const CalculatorScreen(),
-      const HistoryScreen(),
-      const GuideScreen(),
-    ];
-
     return MaterialApp(
-      title: 'RainWater Calculator',
+      title: 'KindnessKarma',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-            NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
-          ],
-        ),
-      ),
+      home: !_loaded
+          ? const Scaffold(body: Center(child: CircularProgressIndicator()))
+          : Builder(
+              builder: (navContext) {
+                final destinations = <Widget>[
+                  HomeScreen(
+                    totalKarma: _totalKarma,
+                    streakDays: _streakDays,
+                    challenges: _challenges,
+                    onCompleteChallenge: _completeChallenge,
+                    onLogAct: () => _openLogActSheet(navContext),
+                  ),
+                  ActivityScreen(
+                    acts: _acts,
+                    onLogAct: () => _openLogActSheet(navContext),
+                  ),
+                  CommunityMapScreen(
+                    pins: _pins,
+                    onAddPin: _addPin,
+                  ),
+                  ProfileScreen(
+                    totalKarma: _totalKarma,
+                    totalActs: _acts.length,
+                    streakDays: _streakDays,
+                    themeMode: _themeMode,
+                    onThemeChanged: _changeTheme,
+                  ),
+                ];
+
+                return Scaffold(
+                  body: IndexedStack(index: _selectedIndex, children: destinations),
+                  bottomNavigationBar: NavigationBar(
+                    selectedIndex: _selectedIndex,
+                    onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+                    destinations: const [
+                      NavigationDestination(
+                        icon: Icon(Icons.home_outlined),
+                        selectedIcon: Icon(Icons.home),
+                        label: 'Home',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.timeline_outlined),
+                        selectedIcon: Icon(Icons.timeline),
+                        label: 'Activity',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.map_outlined),
+                        selectedIcon: Icon(Icons.map),
+                        label: 'Map',
+                      ),
+                      NavigationDestination(
+                        icon: Icon(Icons.person_outline),
+                        selectedIcon: Icon(Icons.person),
+                        label: 'Profile',
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
     );
   }
 }
