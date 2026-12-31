@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2b84d52] - 2026-12-31 14:26:25 IST
+
+- **Progression**: `faec6f4` --> `33d43f5` --> `2b84d52`
+- **Old Commit Hash**: `faec6f4`
+- **New Commit Hash**: `2b84d52`
+- **Timestamp (IST)**: `2026-12-31 14:26:25 IST`
+- **Commit Message**: `unlock challenges`
+
+### Progression Summary
+Added unlockableChallenges in Source-Code/lib/services/karma_storage_service.dart with special challenges gated by karma milestones (50, 100, and 250 Karma).
+Added a Special Unlockable Challenges section in HomeScreen showing lock state, remaining karma needed, and tap-to-view/complete once unlocked.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__14-13-08.log covers this session in Visual Studio Code.
+It records the Prompt 19 request for unlock challenges and invoking `/commit-progression-changelog-builder`.
+The logged activity matches the 3 staged files for KarmaStorageService, HomeScreen, and the keylogger log.
+
+---
+
 ## [faec6f4] - 2026-12-31 14:23:25 IST
 
 - **Progression**: `027868d` --> `8e805f1` --> `faec6f4`
