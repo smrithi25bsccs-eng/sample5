@@ -41,3 +41,6 @@ git_add_.
 /comm[LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT]F[BACKSPACE]commit_message_is_friends_system
 [RSHIFT]Prompt_27-_[RSHIFT]Push_[RSHIFT]Notifications[RSHIFT];_[LSHIFT]send_daily_challenge_reminders,_motivational_messages.[BACKSPACE],_and_achievement_notifications,[BACKSPACE].
 git_add_.
+/commcommit_message_is_push_notifications
+[RSHIFT]Prompt_28-_[LSHIFT]Backend_[LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][LSHIFT][RSHIFT]Integration[RSHIFT];_[LSHIFT]Use_[LSHIFT]Firebase_or_[LSHIFT]Supa[LSHIFT]Base_for_authentication[RSHIFT][RSHIFT][RSHIFT][RSHIFT],_database,_activity_storage_[BACKSPACE],_and_real-time_updates.
+git_add_.
