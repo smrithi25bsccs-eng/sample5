@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a12e5dd] - 2026-12-31 13:20:40 IST
+
+- **Progression**: `e2cc8c4` --> `646507f` --> `a12e5dd`
+- **Old Commit Hash**: `e2cc8c4`
+- **New Commit Hash**: `a12e5dd`
+- **Timestamp (IST)**: `2026-12-31 13:20:40 IST`
+- **Commit Message**: `photo upload`
+
+### Progression Summary
+Added optional photoLabel field and JSON serialization to KindnessAct in kindness_models.dart.
+Added an Attach Photo / remove control in _openLogActSheet in app.dart for optional proof photos.
+Updated ActivityScreen to display a photo-attached indicator on logged kindness activities.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__13-00-06.log covers this session in Visual Studio Code.
+It records the Prompt 12 request for photo upload and invoking `/commit-progression-changelog-builder`.
+The logged activity matches the 4 staged files for the model, activity sheet, ActivityScreen, and keylogger log.
+
+---
+
 ## [e2cc8c4] - 2026-12-31 13:18:25 IST
 
 - **Progression**: `9eb83d7` --> `d0a2f4a` --> `e2cc8c4`
