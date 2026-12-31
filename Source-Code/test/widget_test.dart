@@ -24,6 +24,10 @@ void main() {
     await tester.tap(find.text('Get Started'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Welcome Back'), findsOneWidget);
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pumpAndSettle();
+
     expect(find.text('KindnessKarma'), findsOneWidget);
     expect(find.text('Daily Challenges'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);

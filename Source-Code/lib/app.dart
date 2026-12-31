@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'models/kindness_models.dart';
 import 'screens/activity_screen.dart';
+import 'screens/auth_screen.dart';
 import 'screens/community_map_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/onboarding_screen.dart';
@@ -28,6 +29,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
   bool _loaded = false;
   bool _showSplash = true;
   bool _onboardingSeen = false;
+  Map<String, String>? _authUser;
 
   @override
   void initState() {
@@ -41,6 +43,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
     final completed = await _storage.loadCompletedChallengeIds();
     final themeMode = await _storage.loadThemeMode();
     final onboardingSeen = await _storage.loadOnboardingSeen();
+    final authUser = await _storage.loadAuthUser();
     if (!mounted) return;
     setState(() {
       _acts = acts;
@@ -48,6 +51,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
       _completedChallengeIds = completed;
       _themeMode = themeMode;
       _onboardingSeen = onboardingSeen;
+      _authUser = authUser;
       _loaded = true;
     });
   }
@@ -106,6 +110,17 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
   Future<void> _completeOnboarding() async {
     setState(() => _onboardingSeen = true);
     await _storage.saveOnboardingSeen(true);
+  }
+
+  Future<void> _onAuthenticated(String method, String identifier, String displayName) async {
+    final user = {'method': method, 'identifier': identifier, 'displayName': displayName};
+    setState(() => _authUser = user);
+    await _storage.saveAuthUser(user);
+  }
+
+  Future<void> _signOut() async {
+    setState(() => _authUser = null);
+    await _storage.saveAuthUser(null);
   }
 
   Future<void> _changeTheme(ThemeMode mode) async {
@@ -245,6 +260,8 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
           ? const Scaffold(body: Center(child: CircularProgressIndicator()))
           : !_onboardingSeen
           ? OnboardingScreen(onComplete: _completeOnboarding)
+          : _authUser == null
+          ? AuthScreen(onAuthenticated: _onAuthenticated)
           : Builder(
               builder: (navContext) {
                 final destinations = <Widget>[
@@ -269,6 +286,8 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
                     streakDays: _streakDays,
                     themeMode: _themeMode,
                     onThemeChanged: _changeTheme,
+                    userName: _authUser?['displayName'],
+                    onSignOut: _signOut,
                   ),
                 ];
 

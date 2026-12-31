@@ -10,6 +10,7 @@ class KarmaStorageService {
   static const _completedChallengesKey = 'completed_challenges_v1';
   static const _themeKey = 'theme_mode_v1';
   static const _onboardingKey = 'onboarding_seen_v1';
+  static const _authUserKey = 'auth_user_v1';
 
   static String _todayKey() {
     final now = DateTime.now();
@@ -90,6 +91,23 @@ class KarmaStorageService {
   Future<void> saveOnboardingSeen(bool seen) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_onboardingKey, seen);
+  }
+
+  Future<Map<String, String>?> loadAuthUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_authUserKey);
+    if (raw == null) return null;
+    final decoded = jsonDecode(raw) as Map<String, dynamic>;
+    return decoded.map((k, v) => MapEntry(k, v.toString()));
+  }
+
+  Future<void> saveAuthUser(Map<String, String>? user) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (user == null) {
+      await prefs.remove(_authUserKey);
+    } else {
+      await prefs.setString(_authUserKey, jsonEncode(user));
+    }
   }
 
   static List<DailyChallenge> dailyChallengesForToday(Set<String> completedIds) {

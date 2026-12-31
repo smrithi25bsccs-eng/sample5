@@ -8,6 +8,8 @@ class ProfileScreen extends StatelessWidget {
   final int streakDays;
   final ThemeMode themeMode;
   final void Function(ThemeMode mode) onThemeChanged;
+  final String? userName;
+  final VoidCallback? onSignOut;
 
   const ProfileScreen({
     super.key,
@@ -16,6 +18,8 @@ class ProfileScreen extends StatelessWidget {
     required this.streakDays,
     required this.themeMode,
     required this.onThemeChanged,
+    this.userName,
+    this.onSignOut,
   });
 
   List<KarmaBadge> _badges() {
@@ -55,7 +59,15 @@ class ProfileScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Karma Profile'),
+        title: Text(userName != null ? '$userName\'s Karma' : 'Karma Profile'),
+        actions: [
+          if (onSignOut != null)
+            IconButton(
+              tooltip: 'Sign Out',
+              icon: const Icon(Icons.logout),
+              onPressed: onSignOut,
+            ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
