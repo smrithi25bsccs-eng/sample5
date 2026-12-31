@@ -80,6 +80,13 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
     });
     await _storage.saveCompletedChallengeIds(_completedChallengeIds);
     await _storage.saveActs(_acts);
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    messenger?.showSnackBar(
+      SnackBar(
+        content: Text('+${challenge.karmaPoints} Karma earned! Total: $_totalKarma Karma'),
+      ),
+    );
   }
 
   Future<void> _addAct(KindnessAct act) async {
