@@ -24,6 +24,14 @@ class ProfileScreen extends StatelessWidget {
     this.onSignOut,
   });
 
+  String _levelTitle(int karma) {
+    if (karma >= 1000) return 'Legend';
+    if (karma >= 500) return 'Hero';
+    if (karma >= 250) return 'Champion';
+    if (karma >= 100) return 'Explorer';
+    return 'Beginner';
+  }
+
   List<KarmaBadge> _badges() {
     final helpingCount = acts.where((a) => a.category == KindnessCategory.helpingPeople).length;
     final ecoCount = acts.where((a) => a.category == KindnessCategory.environment).length;
@@ -101,6 +109,21 @@ class ProfileScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
+          Card(
+            color: cs.primaryContainer.withValues(alpha: 0.55),
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: cs.primary,
+                child: Icon(Icons.military_tech, color: cs.onPrimary),
+              ),
+              title: Text(
+                'Level: ${_levelTitle(totalKarma)}',
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              subtitle: const Text('Beginner • Explorer • Champion • Hero • Legend'),
+            ),
+          ),
+          const SizedBox(height: 12),
           Row(
             children: [
               Expanded(

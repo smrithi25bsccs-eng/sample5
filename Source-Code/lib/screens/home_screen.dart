@@ -42,13 +42,15 @@ class HomeScreen extends StatelessWidget {
   ];
 
   String _levelTitle(int karma) {
-    if (karma >= 500) return 'Kindness Beacon';
-    if (karma >= 250) return 'Community Champion';
-    if (karma >= 100) return 'Ripple Maker';
-    return 'Kindness Sprout';
+    if (karma >= 1000) return 'Legend';
+    if (karma >= 500) return 'Hero';
+    if (karma >= 250) return 'Champion';
+    if (karma >= 100) return 'Explorer';
+    return 'Beginner';
   }
 
   int _nextLevelTarget(int karma) {
+    if (karma >= 1000) return 2000;
     if (karma >= 500) return 1000;
     if (karma >= 250) return 500;
     if (karma >= 100) return 250;
