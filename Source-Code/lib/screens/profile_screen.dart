@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/kindness_models.dart';
+import 'community_feed_screen.dart';
 import 'community_stats_screen.dart';
 import 'leaderboard_screen.dart';
 import 'nearby_activities_screen.dart';
@@ -182,6 +183,25 @@ class ProfileScreen extends StatelessWidget {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const NearbyActivitiesScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: cs.secondaryContainer,
+                child: Icon(Icons.forum_outlined, color: cs.onSecondaryContainer),
+              ),
+              title: const Text('Community Feed', style: TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: const Text('Share kindness, photos, likes & comments'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => CommunityFeedScreen(userName: userName ?? 'You'),
                   ),
                 );
               },
