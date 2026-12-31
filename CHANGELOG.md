@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [433035f] - 2026-12-31 14:35:05 IST
+
+- **Progression**: `c4122f9` --> `7d9335a` --> `433035f`
+- **Old Commit Hash**: `c4122f9`
+- **New Commit Hash**: `433035f`
+- **Timestamp (IST)**: `2026-12-31 14:35:05 IST`
+- **Commit Message**: `location tracking`
+
+### Progression Summary
+Updated the optional location field in _openLogActSheet in Source-Code/lib/app.dart to support approximate locations with a location icon and neighborhood hint.
+Added a one-tap button to populate a privacy-friendly approximate area label ("Neighborhood (approx.)").
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__14-13-08.log covers this session in Visual Studio Code.
+It records the Prompt 22 request for location tracking and invoking `/commit-progression-changelog-builder`.
+The logged activity matches the 2 staged files for app.dart and the keylogger log.
+
+---
+
 ## [c4122f9] - 2026-12-31 14:32:15 IST
 
 - **Progression**: `09e20a9` --> `e5cc78d` --> `c4122f9`
