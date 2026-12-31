@@ -269,6 +269,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
                     totalKarma: _totalKarma,
                     streakDays: _streakDays,
                     challenges: _challenges,
+                    recentActs: _acts,
                     onCompleteChallenge: _completeChallenge,
                     onLogAct: () => _openLogActSheet(navContext),
                   ),

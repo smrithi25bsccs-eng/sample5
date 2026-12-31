@@ -6,6 +6,7 @@ class HomeScreen extends StatelessWidget {
   final int totalKarma;
   final int streakDays;
   final List<DailyChallenge> challenges;
+  final List<KindnessAct> recentActs;
   final void Function(DailyChallenge challenge) onCompleteChallenge;
   final VoidCallback onLogAct;
 
@@ -14,9 +15,29 @@ class HomeScreen extends StatelessWidget {
     required this.totalKarma,
     required this.streakDays,
     required this.challenges,
+    required this.recentActs,
     required this.onCompleteChallenge,
     required this.onLogAct,
   });
+
+  static const _quotes = [
+    (
+      quote: 'No act of kindness, no matter how small, is ever wasted.',
+      author: 'Aesop',
+    ),
+    (
+      quote: 'Carry out a random act of kindness, with no expectation of reward.',
+      author: 'Princess Diana',
+    ),
+    (
+      quote: 'Kindness is a language which the deaf can hear and the blind can see.',
+      author: 'Mark Twain',
+    ),
+    (
+      quote: 'A single act of kindness throws out roots in all directions.',
+      author: 'Amelia Earhart',
+    ),
+  ];
 
   String _levelTitle(int karma) {
     if (karma >= 500) return 'Kindness Beacon';
@@ -39,6 +60,7 @@ class HomeScreen extends StatelessWidget {
     final completedCount = challenges.where((c) => c.isCompleted).length;
     final nextTarget = _nextLevelTarget(totalKarma);
     final progress = (totalKarma / nextTarget).clamp(0.0, 1.0);
+    final quoteOfDay = _quotes[DateTime.now().day % _quotes.length];
 
     return Scaffold(
       appBar: AppBar(
@@ -118,6 +140,41 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 16),
+          Card(
+            color: cs.tertiaryContainer.withValues(alpha: 0.45),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.format_quote, color: cs.tertiary, size: 28),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          quoteOfDay.quote,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontStyle: FontStyle.italic,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          '— ${quoteOfDay.author}',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: cs.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: 24),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -164,6 +221,33 @@ class HomeScreen extends StatelessWidget {
               ),
             );
           }),
+          if (recentActs.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            Text(
+              'Completed Activities',
+              style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            ...recentActs.take(3).map((act) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Card(
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: act.category.color.withValues(alpha: 0.15),
+                      child: Icon(act.category.icon, color: act.category.color),
+                    ),
+                    title: Text(act.title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                    subtitle: act.locationName != null ? Text(act.locationName!) : null,
+                    trailing: Chip(
+                      label: Text('+${act.karmaPoints}'),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ],
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
