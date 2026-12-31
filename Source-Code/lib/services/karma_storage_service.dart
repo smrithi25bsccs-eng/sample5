@@ -205,6 +205,70 @@ class KarmaStorageService {
     return [todaysChallenge.copyWith(isCompleted: completedIds.contains(todaysChallenge.id))];
   }
 
+  static List<({DailyChallenge challenge, int requiredKarma})> unlockableChallenges(
+    Set<String> completedIds,
+  ) {
+    final specials = [
+      (
+        challenge: const DailyChallenge(
+          id: 'sp_1',
+          title: 'Host a Mini Book Swap',
+          description: 'Invite neighbours or friends to trade 3 favourite books.',
+          category: KindnessCategory.communityService,
+          karmaPoints: 50,
+          difficulty: 'Medium',
+          estimatedTime: '30 min',
+          instructions: [
+            'Pick 2-3 books you enjoyed and want to pass on.',
+            'Set up a quick swap table or group chat meetup.',
+          ],
+        ),
+        requiredKarma: 50,
+      ),
+      (
+        challenge: const DailyChallenge(
+          id: 'sp_2',
+          title: 'Plant a Community Sapling',
+          description: 'Plant and water a tree or flowering shrub in a shared space.',
+          category: KindnessCategory.environment,
+          karmaPoints: 75,
+          difficulty: 'Hard',
+          estimatedTime: '45 min',
+          instructions: [
+            'Choose a native sapling or potted herb.',
+            'Plant it in an approved community spot and water thoroughly.',
+          ],
+        ),
+        requiredKarma: 100,
+      ),
+      (
+        challenge: const DailyChallenge(
+          id: 'sp_3',
+          title: 'Sponsor a Shelter Meal',
+          description: 'Contribute a meal kit or supplies to a local shelter.',
+          category: KindnessCategory.helpingPeople,
+          karmaPoints: 100,
+          difficulty: 'Hard',
+          estimatedTime: '60 min',
+          instructions: [
+            'Check your local shelter\'s current needs list.',
+            'Drop off a meal kit or essential supplies.',
+          ],
+        ),
+        requiredKarma: 250,
+      ),
+    ];
+
+    return specials
+        .map((s) => (
+              challenge: s.challenge.copyWith(
+                isCompleted: completedIds.contains(s.challenge.id),
+              ),
+              requiredKarma: s.requiredKarma,
+            ))
+        .toList();
+  }
+
   static DailyChallenge generateRandomChallenge({
     required List<KindnessAct> history,
     KindnessCategory? preferredCategory,

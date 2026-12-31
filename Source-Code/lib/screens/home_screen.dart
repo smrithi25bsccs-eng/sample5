@@ -236,6 +236,69 @@ class HomeScreen extends StatelessWidget {
               ),
             );
           }),
+          const SizedBox(height: 20),
+          Text(
+            'Special Unlockable Challenges',
+            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          ...KarmaStorageService.unlockableChallenges(
+            challenges.where((c) => c.isCompleted).map((c) => c.id).toSet(),
+          ).map((item) {
+            final unlocked = totalKarma >= item.requiredKarma;
+            final ch = item.challenge;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Card(
+                color: unlocked ? null : cs.surfaceContainerHighest.withValues(alpha: 0.5),
+                child: ListTile(
+                  onTap: unlocked
+                      ? () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => ChallengeDetailScreen(
+                                challenge: ch,
+                                onComplete: () => onCompleteChallenge(ch),
+                              ),
+                            ),
+                          );
+                        }
+                      : null,
+                  leading: CircleAvatar(
+                    backgroundColor: unlocked
+                        ? ch.category.color.withValues(alpha: 0.15)
+                        : cs.outlineVariant.withValues(alpha: 0.4),
+                    child: Icon(
+                      unlocked ? ch.category.icon : Icons.lock_outline,
+                      color: unlocked ? ch.category.color : cs.onSurfaceVariant,
+                    ),
+                  ),
+                  title: Text(
+                    ch.title,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: unlocked ? null : cs.onSurfaceVariant,
+                    ),
+                  ),
+                  subtitle: Text(
+                    unlocked
+                        ? ch.description
+                        : 'Unlock at ${item.requiredKarma} Karma (${item.requiredKarma - totalKarma} more needed)',
+                  ),
+                  trailing: unlocked
+                      ? FilledButton.tonal(
+                          onPressed: () => onCompleteChallenge(ch),
+                          child: Text('+${ch.karmaPoints}'),
+                        )
+                      : Chip(
+                          avatar: const Icon(Icons.lock, size: 14),
+                          label: Text('${item.requiredKarma}'),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                ),
+              ),
+            );
+          }),
           if (recentActs.isNotEmpty) ...[
             const SizedBox(height: 20),
             Text(
