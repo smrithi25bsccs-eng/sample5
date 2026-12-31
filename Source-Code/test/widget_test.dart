@@ -8,6 +8,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
 
     await tester.pumpWidget(const KindnessKarmaApp());
+    await tester.pump();
+    expect(find.text('Spread Kindness, Earn Karma'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
 
     expect(find.text('KindnessKarma'), findsOneWidget);

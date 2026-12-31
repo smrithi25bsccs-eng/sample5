@@ -5,6 +5,7 @@ import 'screens/activity_screen.dart';
 import 'screens/community_map_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/splash_screen.dart';
 import 'services/karma_storage_service.dart';
 import 'theme/app_theme.dart';
 
@@ -24,6 +25,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
   List<CommunityPin> _pins = [];
   Set<String> _completedChallengeIds = {};
   bool _loaded = false;
+  bool _showSplash = true;
 
   @override
   void initState() {
@@ -224,7 +226,13 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: !_loaded
+      home: _showSplash
+          ? SplashScreen(
+              onFinished: () {
+                if (mounted) setState(() => _showSplash = false);
+              },
+            )
+          : !_loaded
           ? const Scaffold(body: Center(child: CircularProgressIndicator()))
           : Builder(
               builder: (navContext) {
