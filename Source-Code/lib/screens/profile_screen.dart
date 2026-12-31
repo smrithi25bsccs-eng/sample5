@@ -6,6 +6,7 @@ import 'community_stats_screen.dart';
 import 'friends_screen.dart';
 import 'leaderboard_screen.dart';
 import 'nearby_activities_screen.dart';
+import 'notifications_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   final int totalKarma;
@@ -222,6 +223,25 @@ class ProfileScreen extends StatelessWidget {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const FriendsScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: cs.primaryContainer,
+                child: Icon(Icons.notifications_outlined, color: cs.onPrimaryContainer),
+              ),
+              title: const Text('Push Notifications', style: TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: const Text('Reminders, quotes & achievement alerts'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const NotificationsScreen(),
                   ),
                 );
               },
