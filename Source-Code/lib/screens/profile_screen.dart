@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/kindness_models.dart';
 import 'community_feed_screen.dart';
 import 'community_stats_screen.dart';
+import 'friends_screen.dart';
 import 'leaderboard_screen.dart';
 import 'nearby_activities_screen.dart';
 
@@ -202,6 +203,25 @@ class ProfileScreen extends StatelessWidget {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => CommunityFeedScreen(userName: userName ?? 'You'),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: cs.tertiaryContainer,
+                child: Icon(Icons.group_add_outlined, color: cs.onTertiaryContainer),
+              ),
+              title: const Text('Friends', style: TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: const Text('Find friends, follow & celebrate milestones'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const FriendsScreen(),
                   ),
                 );
               },
