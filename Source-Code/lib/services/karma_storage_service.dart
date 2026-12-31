@@ -111,40 +111,41 @@ class KarmaStorageService {
   }
 
   static List<DailyChallenge> dailyChallengesForToday(Set<String> completedIds) {
-    final templates = [
+    final pool = [
       const DailyChallenge(
         id: 'dc_1',
-        title: 'Leave an encouraging note',
-        description: 'Write a kind note for a coworker, neighbor, or barista.',
+        title: 'Help a neighbour',
+        description: 'Offer to carry groceries, water plants, or lend a hand to a neighbour today.',
+        category: KindnessCategory.community,
+        karmaPoints: 25,
+      ),
+      const DailyChallenge(
+        id: 'dc_2',
+        title: 'Thank a teacher or mentor',
+        description: 'Send a heartfelt thank-you message to a teacher, mentor, or colleague who helped you.',
         category: KindnessCategory.gratitude,
         karmaPoints: 20,
       ),
       const DailyChallenge(
-        id: 'dc_2',
+        id: 'dc_3',
         title: 'Pick up 5 pieces of litter',
         description: 'Help keep your local park or sidewalk clean.',
         category: KindnessCategory.environment,
         karmaPoints: 25,
       ),
       const DailyChallenge(
-        id: 'dc_3',
+        id: 'dc_4',
         title: 'Check in on someone',
         description: 'Send a thoughtful message or call a friend you haven\'t spoken to recently.',
         category: KindnessCategory.support,
         karmaPoints: 20,
       ),
-      const DailyChallenge(
-        id: 'dc_4',
-        title: 'Support a local spot',
-        description: 'Donate, tip extra, or leave a glowing review for a neighborhood business.',
-        category: KindnessCategory.community,
-        karmaPoints: 30,
-      ),
     ];
 
-    return templates
-        .map((c) => c.copyWith(isCompleted: completedIds.contains(c.id)))
-        .toList();
+    final now = DateTime.now();
+    final dayOfYear = now.difference(DateTime(now.year, 1, 1)).inDays;
+    final todaysChallenge = pool[dayOfYear % pool.length];
+    return [todaysChallenge.copyWith(isCompleted: completedIds.contains(todaysChallenge.id))];
   }
 
   static int computeStreak(List<KindnessAct> acts) {

@@ -29,7 +29,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('KindnessKarma'), findsOneWidget);
-    expect(find.text('Daily Challenges'), findsOneWidget);
+    expect(find.text('Today\'s Challenge'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Activity'), findsOneWidget);
     expect(find.text('Map'), findsOneWidget);
