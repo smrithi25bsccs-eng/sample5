@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/kindness_models.dart';
+import 'leaderboard_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   final int totalKarma;
@@ -121,6 +122,29 @@ class ProfileScreen extends StatelessWidget {
                 style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
               subtitle: const Text('Beginner • Explorer • Champion • Hero • Legend'),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: cs.secondaryContainer,
+                child: Icon(Icons.leaderboard, color: cs.onSecondaryContainer),
+              ),
+              title: const Text('Leaderboard', style: TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: const Text('Compare Global, Country & Friends rankings'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => LeaderboardScreen(
+                      userKarma: totalKarma,
+                      userActs: totalActs,
+                      userName: userName ?? 'You',
+                    ),
+                  ),
+                );
+              },
             ),
           ),
           const SizedBox(height: 12),
