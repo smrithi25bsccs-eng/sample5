@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/kindness_models.dart';
+import '../services/karma_storage_service.dart';
 import 'challenge_detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -184,9 +185,10 @@ class HomeScreen extends StatelessWidget {
                 'Today\'s Challenge',
                 style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
               ),
-              Text(
-                '$completedCount/${challenges.length} done',
-                style: theme.textTheme.labelLarge?.copyWith(color: cs.primary),
+              TextButton.icon(
+                onPressed: () => _showRandomChallengeSheet(context),
+                icon: const Icon(Icons.casino_outlined, size: 18),
+                label: const Text('Surprise Me'),
               ),
             ],
           ),
@@ -266,6 +268,119 @@ class HomeScreen extends StatelessWidget {
         icon: const Icon(Icons.add),
         label: const Text('Log Kindness'),
       ),
+    );
+  }
+
+  void _showRandomChallengeSheet(BuildContext context) {
+    KindnessCategory? selectedPref;
+    var generated = KarmaStorageService.generateRandomChallenge(
+      history: recentActs,
+      preferredCategory: selectedPref,
+    );
+
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setModalState) {
+            final theme = Theme.of(ctx);
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Random Challenge Generator',
+                    style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 10),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        ChoiceChip(
+                          label: const Text('Any'),
+                          selected: selectedPref == null,
+                          onSelected: (_) {
+                            setModalState(() {
+                              selectedPref = null;
+                              generated = KarmaStorageService.generateRandomChallenge(
+                                history: recentActs,
+                                preferredCategory: null,
+                              );
+                            });
+                          },
+                        ),
+                        const SizedBox(width: 8),
+                        ...KindnessCategory.values.map((cat) {
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ChoiceChip(
+                              label: Text(cat.label),
+                              selected: selectedPref == cat,
+                              onSelected: (_) {
+                                setModalState(() {
+                                  selectedPref = cat;
+                                  generated = KarmaStorageService.generateRandomChallenge(
+                                    history: recentActs,
+                                    preferredCategory: cat,
+                                  );
+                                });
+                              },
+                            ),
+                          );
+                        }),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Card(
+                    child: ListTile(
+                      leading: CircleAvatar(
+                        backgroundColor: generated.category.color.withValues(alpha: 0.15),
+                        child: Icon(generated.category.icon, color: generated.category.color),
+                      ),
+                      title: Text(generated.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+                      subtitle: Text('${generated.description}\n${generated.difficulty} • ${generated.estimatedTime}'),
+                      isThreeLine: true,
+                      trailing: Chip(label: Text('+${generated.karmaPoints}')),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: () {
+                          setModalState(() {
+                            generated = KarmaStorageService.generateRandomChallenge(
+                              history: recentActs,
+                              preferredCategory: selectedPref,
+                            );
+                          });
+                        },
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Re-roll'),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: FilledButton(
+                          onPressed: () {
+                            onCompleteChallenge(generated);
+                            Navigator.pop(ctx);
+                          },
+                          child: Text('Complete (+${generated.karmaPoints} Karma)'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }

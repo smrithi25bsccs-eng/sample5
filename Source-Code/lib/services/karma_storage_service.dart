@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -188,6 +189,93 @@ class KarmaStorageService {
     final dayOfYear = now.difference(DateTime(now.year, 1, 1)).inDays;
     final todaysChallenge = pool[dayOfYear % pool.length];
     return [todaysChallenge.copyWith(isCompleted: completedIds.contains(todaysChallenge.id))];
+  }
+
+  static DailyChallenge generateRandomChallenge({
+    required List<KindnessAct> history,
+    KindnessCategory? preferredCategory,
+  }) {
+    final pool = [
+      const DailyChallenge(
+        id: 'rnd_1',
+        title: 'Share a warm drink',
+        description: 'Surprise a coworker, neighbour, or delivery driver with tea or coffee.',
+        category: KindnessCategory.helpingPeople,
+        karmaPoints: 25,
+        difficulty: 'Easy',
+        estimatedTime: '10 min',
+        instructions: [
+          'Pick up an extra warm drink or bottled water.',
+          'Offer it with a friendly greeting.',
+        ],
+      ),
+      const DailyChallenge(
+        id: 'rnd_2',
+        title: 'Plant or water a tree',
+        description: 'Water a street tree or plant herbs in a shared neighborhood planter.',
+        category: KindnessCategory.environment,
+        karmaPoints: 30,
+        difficulty: 'Easy',
+        estimatedTime: '15 min',
+        instructions: [
+          'Check a nearby street tree or planter that looks dry.',
+          'Give it a generous watering and clear any debris around the base.',
+        ],
+      ),
+      const DailyChallenge(
+        id: 'rnd_3',
+        title: 'Donate pet supplies',
+        description: 'Drop off an extra blanket, toy, or food bag at a local animal shelter.',
+        category: KindnessCategory.animalCare,
+        karmaPoints: 35,
+        difficulty: 'Medium',
+        estimatedTime: '25 min',
+        instructions: [
+          'Gather clean towels, blankets, or unopened pet food.',
+          'Deliver them to a nearby shelter or rescue.',
+        ],
+      ),
+      const DailyChallenge(
+        id: 'rnd_4',
+        title: 'Cook or share a meal',
+        description: 'Prepare a favorite dish or snack for a family member.',
+        category: KindnessCategory.family,
+        karmaPoints: 30,
+        difficulty: 'Medium',
+        estimatedTime: '30 min',
+        instructions: [
+          'Choose a simple meal or treat your family enjoys.',
+          'Serve it together without phones at the table.',
+        ],
+      ),
+      const DailyChallenge(
+        id: 'rnd_5',
+        title: 'Leave a glowing local review',
+        description: 'Write a thoughtful 5-star review for a small neighborhood business.',
+        category: KindnessCategory.communityService,
+        karmaPoints: 20,
+        difficulty: 'Easy',
+        estimatedTime: '5 min',
+        instructions: [
+          'Think of a local cafe, shop, or service you appreciate.',
+          'Post an honest, encouraging review online.',
+        ],
+      ),
+    ];
+
+    final recentTitles = history.take(5).map((a) => a.title.toLowerCase()).toSet();
+    var candidates = pool.where((c) {
+      if (preferredCategory != null && c.category != preferredCategory) return false;
+      return !recentTitles.contains(c.title.toLowerCase());
+    }).toList();
+
+    if (candidates.isEmpty) {
+      candidates = preferredCategory != null
+          ? pool.where((c) => c.category == preferredCategory).toList()
+          : pool;
+    }
+
+    return candidates[Random().nextInt(candidates.length)];
   }
 
   static int computeStreak(List<KindnessAct> acts) {
