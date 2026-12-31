@@ -168,6 +168,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
                             _formatDate(act.timestamp),
                             if (act.locationName != null && act.locationName!.isNotEmpty)
                               act.locationName!,
+                            if (act.photoLabel != null) '📷 Photo attached',
                           ].join(' • '),
                           style: theme.textTheme.labelSmall?.copyWith(color: cs.onSurfaceVariant),
                         ),

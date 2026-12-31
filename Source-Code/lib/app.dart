@@ -135,6 +135,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
     var category = KindnessCategory.helpingPeople;
     var points = 20;
     var selectedDate = DateTime.now();
+    String? photoLabel;
 
     showModalBottomSheet<void>(
       context: context,
@@ -209,6 +210,30 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
                       ),
                     ],
                   ),
+                  Row(
+                    children: [
+                      const Icon(Icons.photo_camera_outlined, size: 18),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          photoLabel ?? 'Proof photo (optional)',
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (photoLabel != null)
+                        IconButton(
+                          icon: const Icon(Icons.close, size: 18),
+                          onPressed: () => setModalState(() => photoLabel = null),
+                        )
+                      else
+                        TextButton(
+                          onPressed: () => setModalState(
+                            () => photoLabel = 'kindness_proof_${DateTime.now().millisecond}.jpg',
+                          ),
+                          child: const Text('Attach Photo'),
+                        ),
+                    ],
+                  ),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -252,6 +277,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
                             karmaPoints: points,
                             timestamp: selectedDate,
                             locationName: locCtrl.text.trim().isEmpty ? null : locCtrl.text.trim(),
+                            photoLabel: photoLabel,
                           ),
                         );
                         Navigator.pop(ctx);

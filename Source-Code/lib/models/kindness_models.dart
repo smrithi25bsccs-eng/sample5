@@ -22,6 +22,7 @@ class KindnessAct {
   final int karmaPoints;
   final DateTime timestamp;
   final String? locationName;
+  final String? photoLabel;
   final bool isFromChallenge;
 
   const KindnessAct({
@@ -32,6 +33,7 @@ class KindnessAct {
     required this.karmaPoints,
     required this.timestamp,
     this.locationName,
+    this.photoLabel,
     this.isFromChallenge = false,
   });
 
@@ -43,6 +45,7 @@ class KindnessAct {
         'karmaPoints': karmaPoints,
         'timestamp': timestamp.toIso8601String(),
         'locationName': locationName,
+        'photoLabel': photoLabel,
         'isFromChallenge': isFromChallenge,
       };
 
@@ -58,6 +61,7 @@ class KindnessAct {
       karmaPoints: json['karmaPoints'] as int? ?? 10,
       timestamp: DateTime.parse(json['timestamp'] as String),
       locationName: json['locationName'] as String?,
+      photoLabel: json['photoLabel'] as String?,
       isFromChallenge: json['isFromChallenge'] as bool? ?? false,
     );
   }
