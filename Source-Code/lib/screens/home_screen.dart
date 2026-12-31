@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/kindness_models.dart';
+import 'challenge_detail_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   final int totalKarma;
@@ -195,6 +196,16 @@ class HomeScreen extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
                 child: ListTile(
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ChallengeDetailScreen(
+                          challenge: challenge,
+                          onComplete: () => onCompleteChallenge(challenge),
+                        ),
+                      ),
+                    );
+                  },
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   leading: CircleAvatar(
                     backgroundColor: challenge.category.color.withValues(alpha: 0.15),

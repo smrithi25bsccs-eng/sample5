@@ -69,6 +69,9 @@ class DailyChallenge {
   final String description;
   final KindnessCategory category;
   final int karmaPoints;
+  final String difficulty;
+  final String estimatedTime;
+  final List<String> instructions;
   final bool isCompleted;
 
   const DailyChallenge({
@@ -77,6 +80,9 @@ class DailyChallenge {
     required this.description,
     required this.category,
     required this.karmaPoints,
+    this.difficulty = 'Easy',
+    this.estimatedTime = '10 min',
+    this.instructions = const [],
     this.isCompleted = false,
   });
 
@@ -87,6 +93,9 @@ class DailyChallenge {
       description: description,
       category: category,
       karmaPoints: karmaPoints,
+      difficulty: difficulty,
+      estimatedTime: estimatedTime,
+      instructions: instructions,
       isCompleted: isCompleted ?? this.isCompleted,
     );
   }

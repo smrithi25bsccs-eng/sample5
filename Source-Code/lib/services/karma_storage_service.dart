@@ -118,6 +118,13 @@ class KarmaStorageService {
         description: 'Offer to carry groceries, water plants, or lend a hand to a neighbour today.',
         category: KindnessCategory.helpingPeople,
         karmaPoints: 25,
+        difficulty: 'Easy',
+        estimatedTime: '10-15 min',
+        instructions: [
+          'Greet a neighbour when you see them outside or knock politely.',
+          'Offer a specific helping hand such as carrying bags or collecting mail.',
+          'Complete the task with a warm smile and no expectation of anything in return.',
+        ],
       ),
       const DailyChallenge(
         id: 'dc_2',
@@ -125,6 +132,13 @@ class KarmaStorageService {
         description: 'Help keep your local park or sidewalk clean.',
         category: KindnessCategory.environment,
         karmaPoints: 25,
+        difficulty: 'Easy',
+        estimatedTime: '10 min',
+        instructions: [
+          'Grab a small bag or glove before heading out for a walk.',
+          'Collect at least 5 pieces of litter from a sidewalk, trail, or park.',
+          'Dispose of recyclables and trash in the proper bins.',
+        ],
       ),
       const DailyChallenge(
         id: 'dc_3',
@@ -132,6 +146,13 @@ class KarmaStorageService {
         description: 'Leave fresh water out for birds/strays or spend extra time walking a pet.',
         category: KindnessCategory.animalCare,
         karmaPoints: 20,
+        difficulty: 'Easy',
+        estimatedTime: '15 min',
+        instructions: [
+          'Fill a clean shallow bowl with fresh water in a shaded spot.',
+          'Or give your pet an extra 15-minute walk or play session.',
+          'Check that the area is safe and tidy afterward.',
+        ],
       ),
       const DailyChallenge(
         id: 'dc_4',
@@ -139,6 +160,13 @@ class KarmaStorageService {
         description: 'Check in on a parent, sibling, or grandparent and share a kind word.',
         category: KindnessCategory.family,
         karmaPoints: 20,
+        difficulty: 'Easy',
+        estimatedTime: '10 min',
+        instructions: [
+          'Pick a family member you haven\'t spoken to recently.',
+          'Call or send a thoughtful voice note asking how their week is going.',
+          'Share one specific thing you appreciate about them.',
+        ],
       ),
       const DailyChallenge(
         id: 'dc_5',
@@ -146,6 +174,13 @@ class KarmaStorageService {
         description: 'Restock a little library, volunteer, or donate to a local food pantry.',
         category: KindnessCategory.communityService,
         karmaPoints: 30,
+        difficulty: 'Medium',
+        estimatedTime: '20-30 min',
+        instructions: [
+          'Gather 2-3 gently used books or non-perishable food items.',
+          'Drop them off at a neighborhood Little Library or community pantry.',
+          'Snap a mental note of the spot to pin it on the Community Map.',
+        ],
       ),
     ];
 
