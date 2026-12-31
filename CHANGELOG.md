@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0e61996] - 2026-12-31 13:10:25 IST
+
+- **Progression**: `f0cfb8b` --> `16d42b1` --> `0e61996`
+- **Old Commit Hash**: `f0cfb8b`
+- **New Commit Hash**: `0e61996`
+- **Timestamp (IST)**: `2026-12-31 13:10:25 IST`
+- **Commit Message**: `challenge details`
+
+### Progression Summary
+Extended DailyChallenge in kindness_models.dart with difficulty, estimatedTime, and instructions fields.
+Populated step-by-step instructions, difficulty levels, and estimated times in KarmaStorageService.
+Created ChallengeDetailScreen and wired HomeScreen challenge cards to open it on tap.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__13-00-06.log covers this session in Visual Studio Code.
+It records the Prompt 8 request for challenge details and invoking `/commit-progression-changelog-builder`.
+The logged activity matches the 5 staged files for the detail screen, model updates, storage data, and HomeScreen navigation.
+
+---
+
 ## [f0cfb8b] - 2026-12-31 13:07:05 IST
 
 - **Progression**: `01ae7ad` --> `aa78c0f` --> `f0cfb8b`
