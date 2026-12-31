@@ -38,9 +38,21 @@ class ProfileScreen extends StatelessWidget {
       ),
       KarmaBadge(
         title: '3-Day Streak',
-        subtitle: 'Stay kind for 3 consecutive days',
+        subtitle: 'Stay kind for 3 consecutive days (+15 Karma)',
         icon: Icons.local_fire_department,
         unlocked: streakDays >= 3,
+      ),
+      KarmaBadge(
+        title: '7-Day Flame',
+        subtitle: 'Keep a 7-day kindness streak (+50 Karma)',
+        icon: Icons.whatshot,
+        unlocked: streakDays >= 7,
+      ),
+      KarmaBadge(
+        title: '14-Day Beacon',
+        subtitle: 'Reach 14 consecutive days (+100 Karma)',
+        icon: Icons.emoji_events,
+        unlocked: streakDays >= 14,
       ),
       KarmaBadge(
         title: 'Community Pillar',
