@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9eb83d7] - 2026-12-31 13:15:50 IST
+
+- **Progression**: `9c95fba` --> `94847c7` --> `9eb83d7`
+- **Old Commit Hash**: `9c95fba`
+- **New Commit Hash**: `9eb83d7`
+- **Timestamp (IST)**: `2026-12-31 13:15:50 IST`
+- **Commit Message**: `difficulty levels`
+
+### Progression Summary
+Added Hard difficulty challenges with higher karma rewards (60-65 Karma) alongside Easy (20-25 Karma) and Medium (30-35 Karma) challenges in KarmaStorageService.
+Color-coded the difficulty chip in ChallengeDetailScreen (teal for Easy, amber for Medium, red for Hard).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__13-00-06.log covers this session in Visual Studio Code.
+It records the Prompt 10 request for difficulty levels and invoking `/commit-progression-changelog-builder`.
+The logged activity matches the 3 staged files for KarmaStorageService, ChallengeDetailScreen, and the keylogger log.
+
+---
+
 ## [9c95fba] - 2026-12-31 13:13:00 IST
 
 - **Progression**: `0e61996` --> `8499d97` --> `9c95fba`
