@@ -6,6 +6,7 @@ class ProfileScreen extends StatelessWidget {
   final int totalKarma;
   final int totalActs;
   final int streakDays;
+  final List<KindnessAct> acts;
   final ThemeMode themeMode;
   final void Function(ThemeMode mode) onThemeChanged;
   final String? userName;
@@ -16,6 +17,7 @@ class ProfileScreen extends StatelessWidget {
     required this.totalKarma,
     required this.totalActs,
     required this.streakDays,
+    required this.acts,
     required this.themeMode,
     required this.onThemeChanged,
     this.userName,
@@ -23,12 +25,27 @@ class ProfileScreen extends StatelessWidget {
   });
 
   List<KarmaBadge> _badges() {
+    final helpingCount = acts.where((a) => a.category == KindnessCategory.helpingPeople).length;
+    final ecoCount = acts.where((a) => a.category == KindnessCategory.environment).length;
+
     return [
       KarmaBadge(
-        title: 'First Ripple',
+        title: 'Kindness Starter',
         subtitle: 'Log your first kindness act',
         icon: Icons.water_drop,
         unlocked: totalActs >= 1,
+      ),
+      KarmaBadge(
+        title: 'Helping Hero',
+        subtitle: 'Complete 3 Helping People acts',
+        icon: Icons.volunteer_activism,
+        unlocked: helpingCount >= 3,
+      ),
+      KarmaBadge(
+        title: 'Nature Protector',
+        subtitle: 'Complete 3 Environment acts',
+        icon: Icons.eco,
+        unlocked: ecoCount >= 3,
       ),
       KarmaBadge(
         title: 'Century Club',

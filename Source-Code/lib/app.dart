@@ -344,6 +344,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
                     totalKarma: _totalKarma,
                     totalActs: _acts.length,
                     streakDays: _streakDays,
+                    acts: _acts,
                     themeMode: _themeMode,
                     onThemeChanged: _changeTheme,
                     userName: _authUser?['displayName'],
