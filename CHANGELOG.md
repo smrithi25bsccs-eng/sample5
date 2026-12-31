@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bdc742e] - 2026-12-31 13:23:50 IST
+
+- **Progression**: `a12e5dd` --> `60ef313` --> `bdc742e`
+- **Old Commit Hash**: `a12e5dd`
+- **New Commit Hash**: `bdc742e`
+- **Timestamp (IST)**: `2026-12-31 13:23:50 IST`
+- **Commit Message**: `activity history`
+
+### Progression Summary
+Updated ActivityScreen in Source-Code/lib/screens/activity_screen.dart to format activity dates as calendar dates (e.g., Dec 31, 2026).
+Added explicit category labels alongside the date, optional location, photo indicator, and earned karma points on each history card.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__13-00-06.log covers this session in Visual Studio Code.
+It records the Prompt 13 request for activity history and invoking `/commit-progression-changelog-builder`.
+The logged activity matches the 2 staged files for ActivityScreen and the keylogger log.
+
+---
+
 ## [a12e5dd] - 2026-12-31 13:20:40 IST
 
 - **Progression**: `e2cc8c4` --> `646507f` --> `a12e5dd`
