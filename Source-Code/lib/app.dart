@@ -134,6 +134,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
     final locCtrl = TextEditingController();
     var category = KindnessCategory.helpingPeople;
     var points = 20;
+    var selectedDate = DateTime.now();
 
     showModalBottomSheet<void>(
       context: context,
@@ -184,6 +185,31 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
                     ),
                   ),
                   const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      const Icon(Icons.calendar_today, size: 18),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Date: ${selectedDate.year}-${selectedDate.month.toString().padLeft(2, '0')}-${selectedDate.day.toString().padLeft(2, '0')}',
+                      ),
+                      const Spacer(),
+                      TextButton(
+                        onPressed: () async {
+                          final picked = await showDatePicker(
+                            context: ctx,
+                            initialDate: selectedDate,
+                            firstDate: DateTime(2020),
+                            lastDate: DateTime.now(),
+                          );
+                          if (picked != null) {
+                            setModalState(() => selectedDate = picked);
+                          }
+                        },
+                        child: const Text('Change'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     children: KindnessCategory.values.map((c) {
@@ -224,7 +250,7 @@ class _KindnessKarmaAppState extends State<KindnessKarmaApp> {
                             description: descCtrl.text.trim(),
                             category: category,
                             karmaPoints: points,
-                            timestamp: DateTime.now(),
+                            timestamp: selectedDate,
                             locationName: locCtrl.text.trim().isEmpty ? null : locCtrl.text.trim(),
                           ),
                         );
