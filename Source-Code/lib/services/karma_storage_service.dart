@@ -174,13 +174,27 @@ class KarmaStorageService {
         title: 'Support a community spot',
         description: 'Restock a little library, volunteer, or donate to a local food pantry.',
         category: KindnessCategory.communityService,
-        karmaPoints: 30,
+        karmaPoints: 35,
         difficulty: 'Medium',
         estimatedTime: '20-30 min',
         instructions: [
           'Gather 2-3 gently used books or non-perishable food items.',
           'Drop them off at a neighborhood Little Library or community pantry.',
           'Snap a mental note of the spot to pin it on the Community Map.',
+        ],
+      ),
+      const DailyChallenge(
+        id: 'dc_6',
+        title: 'Organize a neighborhood cleanup',
+        description: 'Rally 2-3 friends or family members for a 45-minute park or street cleanup.',
+        category: KindnessCategory.environment,
+        karmaPoints: 60,
+        difficulty: 'Hard',
+        estimatedTime: '45-60 min',
+        instructions: [
+          'Pick a local park, trail, or block that needs attention.',
+          'Bring gloves and separate bags for trash and recyclables.',
+          'Spend 45 minutes cleaning up together and properly dispose of everything.',
         ],
       ),
     ];
@@ -259,6 +273,19 @@ class KarmaStorageService {
         instructions: [
           'Think of a local cafe, shop, or service you appreciate.',
           'Post an honest, encouraging review online.',
+        ],
+      ),
+      const DailyChallenge(
+        id: 'rnd_6',
+        title: 'Volunteer at a community kitchen',
+        description: 'Spend an hour helping prep, pack, or serve meals for neighbors in need.',
+        category: KindnessCategory.helpingPeople,
+        karmaPoints: 65,
+        difficulty: 'Hard',
+        estimatedTime: '60 min',
+        instructions: [
+          'Sign up for a local food bank or community kitchen shift.',
+          'Arrive on time and lend a hand wherever needed.',
         ],
       ),
     ];

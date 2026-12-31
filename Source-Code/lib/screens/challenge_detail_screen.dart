@@ -12,6 +12,14 @@ class ChallengeDetailScreen extends StatelessWidget {
     required this.onComplete,
   });
 
+  Color _difficultyColor(String difficulty) {
+    return switch (difficulty.toLowerCase()) {
+      'hard' => const Color(0xFFD62828),
+      'medium' => const Color(0xFFF77F00),
+      _ => const Color(0xFF2A9D8F),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -59,8 +67,14 @@ class ChallengeDetailScreen extends StatelessWidget {
             runSpacing: 8,
             children: [
               Chip(
-                avatar: const Icon(Icons.bolt, size: 18),
-                label: Text(challenge.difficulty),
+                avatar: Icon(Icons.bolt, size: 18, color: _difficultyColor(challenge.difficulty)),
+                label: Text(
+                  challenge.difficulty,
+                  style: TextStyle(
+                    color: _difficultyColor(challenge.difficulty),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
               Chip(
                 avatar: const Icon(Icons.schedule, size: 18),

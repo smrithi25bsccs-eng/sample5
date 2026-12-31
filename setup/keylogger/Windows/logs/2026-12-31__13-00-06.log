@@ -8,3 +8,6 @@ git_add_.
 /commitcommit_mea[BACKSPACE]ssage_is_challenge_categories
 [RSHIFT]Prompt_8-_[LSHIFT]Challenh[BACKSPACE]ge_[LSHIFT]Details[RSHIFT];_[LSHIFT]Show_challenge_details_and_descriptions,_instructions,_difficulty,_estimated_time,_and_reward_points.
 git_add_.
+/commicommit_message_is_challenge_details
+[RSHIFT]Prompt_9-_[LSHIFT]Random_[LSHIFT][LSHIFT][LSHIFT][LSHIFT]Challenge_[LSHIFT]Generation[RSHIFT];[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]or[RSHIFT];_[LSHIFT]Generate_random_kindness_challenges_based_on_user_preferences_and_activity_history.
+git_add_.
