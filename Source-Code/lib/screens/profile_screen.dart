@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/kindness_models.dart';
 import 'community_stats_screen.dart';
 import 'leaderboard_screen.dart';
+import 'nearby_activities_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   final int totalKarma;
@@ -162,6 +163,25 @@ class ProfileScreen extends StatelessWidget {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => CommunityStatsScreen(userActs: totalActs),
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: cs.primaryContainer,
+                child: Icon(Icons.near_me_outlined, color: cs.onPrimaryContainer),
+              ),
+              title: const Text('Nearby Activities', style: TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: const Text('Volunteering, donations & local service'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const NearbyActivitiesScreen(),
                   ),
                 );
               },
